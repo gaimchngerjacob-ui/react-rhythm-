@@ -1,0 +1,23 @@
+name: Run Datadog Synthetic tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  datadog-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run Datadog Synthetic tests
+        run: |
+          curl -X POST "https://api.datadoghq.com/api/v1/synthetics/tests/run" \
+          -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+          -H "DD-APPLICATION-KEY: ${{ secrets.DATADOG_APP_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d '{"public_id": "your_test_id"}'
